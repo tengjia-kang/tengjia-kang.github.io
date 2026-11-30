@@ -242,7 +242,7 @@
       });
       const links = item.links || {};
       article.append(authors, el("p", "entry-venue", text(item.venue)), renderEntryLinks([
-        ["pdf", links.pdf], ["doi", links.doi], ["projectPage", links.project], ["code", links.code]
+        ["pdf", links.pdf], ["doi", links.doi], ["projectPage", links.project], ["code", links.code], ["bibtex", links.bibtex]
       ]));
       li.append(article);
       addEntryImage(li, item.thumbnail);

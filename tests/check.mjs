@@ -90,7 +90,7 @@ test("published data has real years, valid dates and available local assets", ()
   }
 });
 
-test("CV is absent by default, or enabled only with a real PDF file", () => {
+test("CV is enabled only with a real PDF file", () => {
   assert.ok(!html.includes('href="assets/cv.pdf"'), "Do not hardcode a missing CV download");
   if (data.cv.enabled) {
     checkLocalFile(data.cv.path);

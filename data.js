@@ -64,11 +64,35 @@ window.SITE_DATA = {
       details: { en: "", zh: "" }
     }
   ],
-  publications: [],
+  publications: [
+    {
+      id: "tpam-2024",
+      title: {
+        en: "TPAM: Transferable Perceptual-constrained Adversarial Meshes",
+        zh: "TPAM: Transferable Perceptual-constrained Adversarial Meshes"
+      },
+      authors: ["Tengjia Kang", "Yuezun Li", "Jiaran Zhou", "Shiqing Xin", "Junyu Dong", "Changhe Tu"],
+      year: 2024,
+      venue: {
+        en: "Pacific Graphics 2024 — Short Papers and Posters",
+        zh: "Pacific Graphics 2024 — 短论文与海报"
+      },
+      publisher: "Eurographics Association",
+      doi: "10.2312/PG.20241285",
+      links: {
+        pdf: "https://diglib.eg.org/bitstreams/9c0e0bce-7089-4298-81cd-3c70bf3d5477/download",
+        doi: "https://doi.org/10.2312/pg.20241285",
+        project: "",
+        code: "https://github.com/tengjia-kang/TPAM",
+        bibtex: "assets/publications/tpam-2024.bib"
+      },
+      thumbnail: null
+    }
+  ],
   projects: [],
   news: [], // 留空时整个 News 栏目隐藏。
   cv: {
-    enabled: false, // 上传真实 PDF 后改为 true；仅验证通过才显示下载按钮。
+    enabled: true, // 由 scripts/generate-cv.mjs 生成；仅验证通过才显示下载按钮。
     path: "assets/cv.pdf"
   }
 };
@@ -89,7 +113,7 @@ window.SITE_I18N = {
     allYears: "All years", yearFilter: "Filter publications by year",
     publicationCount: "Showing {count} publications", pdf: "PDF", doi: "DOI",
     projectPage: "Project page", code: "Code", projectLink: "Website", paper: "Paper",
-    downloadCV: "Download CV", cvFormat: "PDF document", email: "Email",
+    downloadCV: "Download CV", cvFormat: "PDF document", bibtex: "BibTeX", email: "Email",
     scholar: "Google Scholar", orcid: "ORCID", github: "GitHub",
     footerBuilt: "Built with GitHub Pages", backToTop: "Back to top",
     portraitPlaceholder: "Initials of {name}", notFoundTitle: "Page not found",
@@ -107,7 +131,7 @@ window.SITE_I18N = {
     projectsEmpty: "科研项目信息将在补充后展示于此。", cvEmpty: "学术简历将在准备就绪后提供。",
     allYears: "全部年份", yearFilter: "按年份筛选论文", publicationCount: "共显示 {count} 篇论文",
     pdf: "PDF", doi: "DOI", projectPage: "项目主页", code: "代码", projectLink: "项目网站",
-    paper: "论文", downloadCV: "下载简历", cvFormat: "PDF 文档", email: "邮箱",
+    paper: "论文", downloadCV: "下载简历", cvFormat: "PDF 文档", bibtex: "BibTeX", email: "邮箱",
     scholar: "谷歌学术", orcid: "ORCID", github: "GitHub", footerBuilt: "使用 GitHub Pages 构建",
     backToTop: "返回顶部", portraitPlaceholder: "{name}的姓名首字母", notFoundTitle: "未找到页面",
     notFoundText: "此页面可能已迁移，你可以通过下方链接返回学术主页。", returnHome: "返回主页"
@@ -122,7 +146,7 @@ window.SITE_I18N = {
   authors: ["Tengjia Kang", "其他真实作者"],
   year: null,
   venue: { en: "真实期刊或会议", zh: "真实期刊或会议" },
-  links: { pdf: "", doi: "", project: "", code: "" },
+  links: { pdf: "", doi: "", project: "", code: "", bibtex: "" },
   thumbnail: null
   // 可选：thumbnail: { src: "assets/images/paper.webp", alt: { en: "…", zh: "…" } }
 }

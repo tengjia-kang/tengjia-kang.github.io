@@ -36,6 +36,9 @@ Windows 上如果命令不可用，可尝试 `py -m http.server 8000 --bind 127.
 ├── data.js                    # 日常更新入口：个人资料和全部双语内容
 ├── assets/
 │   ├── favicon.svg            # TK 首字母图标
+│   ├── cv.pdf                 # 根据真实资料生成的学术简历
+│   ├── publications/
+│   │   └── tpam-2024.bib      # TPAM 论文的 BibTeX
 │   └── images/
 │       ├── social-card.svg    # 社交分享图片的可编辑源文件
 │       └── social-card.png    # 供 Open Graph 使用的分享图
@@ -46,6 +49,7 @@ Windows 上如果命令不可用，可尝试 `py -m http.server 8000 --bind 127.
 ├── tests/
 │   ├── check.mjs              # 无第三方依赖的静态检查
 │   └── browser-check.mjs      # 可选的真实浏览器交互检查
+├── scripts/generate-cv.mjs    # 可选：从 data.js 重新生成 CV PDF
 ├── legacy/                    # 完整保留旧版 Academic Pages / Jekyll 源码与资源
 ├── LICENSE                    # 保留原项目许可证与署名
 └── README.md
@@ -92,7 +96,7 @@ intro: {
 
 ## 5. 新增论文
 
-初始 `publications: []` 是空数组，网页只显示简洁提示。请把真实论文对象加入方括号内；多篇论文之间用英文逗号分隔。以下是**结构说明，不是真实论文**，需要替换所有内容后再使用：
+当前 `publications` 已收录本人提供的 TPAM 论文，标注为 Pacific Graphics 2024 的 Short Papers and Posters。请把新的真实论文对象加入数组；多篇论文之间用英文逗号分隔。数组为空时显示简洁提示。以下是**结构说明，不是真实论文**，需要替换所有内容后再使用：
 
 ```js
 publications: [
@@ -105,7 +109,8 @@ publications: [
       pdf: "",
       doi: "",
       project: "",
-      code: ""
+      code: "",
+      bibtex: ""
     },
     thumbnail: null
   }
@@ -113,6 +118,8 @@ publications: [
 ```
 
 链接请填写真实的完整网址或仓库内的文件路径，例如将实际论文 PDF 放在 `assets/papers/` 后填写相对路径。DOI 请使用 `https://doi.org/` 开头的真实完整链接。没有的链接保持空字符串，不生成无效按钮。
+
+`links.bibtex` 可填写自己上传的 `.bib` 文件路径。TPAM 的引文保存在 `assets/publications/tpam-2024.bib`；作者顺序、发表年份与会议类别按本人提供的 BibTeX 维护。可选的 `publisher` 和 `doi` 字段用于生成 CV 中的完整引文。
 
 有缩略图时，将 `thumbnail: null` 改为：
 
@@ -170,13 +177,31 @@ thumbnail: {
 
 ## 9. 添加 CV
 
+当前 `assets/cv.pdf` 是根据 `data.js` 中已确认的姓名、身份、研究兴趣、教育经历和论文生成的一页英文简历，下载功能已启用。
+
+修改论文或个人资料后，可以在项目目录重新生成：
+
+```bash
+node scripts/generate-cv.mjs
+```
+
+这个**可选维护命令**需要 Node.js 和本机 Chrome / Chromium，会覆盖 `assets/cv.pdf`。程序会自动寻找浏览器；若未找到，可通过 `CV_CHROME_BIN` 指定可执行文件路径，例如：
+
+```bash
+CV_CHROME_BIN=/path/to/chrome node scripts/generate-cv.mjs
+```
+
+生成后的 PDF 应与 `data.js` 一起提交。GitHub Pages 只托管生成结果，不运行此命令，也不需要 Node.js 或 Chrome。
+
+也可以自行制作简历，按以下步骤替换：
+
 1. 将**真实的 PDF** 文件放在 `assets/cv.pdf`，注意大小写。
 2. 在 `data.js` 中将 `cv.enabled` 改成 `true`，保持 `cv.path: "assets/cv.pdf"`。
 3. 用 HTTP 本地预览或上线后的地址检查。
 
 程序会验证同源文件存在、响应为 PDF 类型，并检查 `%PDF-` 文件签名；验证通过后才在个人介绍和 CV 区域生成下载链接。404 页面、HTML 响应、伪装成 PDF 的文本和请求失败都不会生成下载按钮。只读取文件头，不必先下载完整简历。
 
-初始 `enabled: false` 不请求不存在的文件。移除 CV 时建议同时将 `enabled` 改回 `false`。浏览器直接打开 `file://` 时受安全限制，不检测 CV；这不影响 GitHub Pages 上的功能。
+`enabled: false` 时不请求 CV 文件。移除 CV 时建议同时将 `enabled` 改回 `false`。浏览器直接打开 `file://` 时受安全限制，不检测 CV；这不影响 GitHub Pages 上的功能。
 
 ## 10. 修改中英文翻译
 
@@ -208,6 +233,8 @@ npm install --prefix /tmp/tengjia-homepage-qa --no-package-lock playwright @axe-
 ```bash
 node tests/browser-check.mjs http://127.0.0.1:8000 /tmp/tengjia-homepage-qa/node_modules
 ```
+
+如果使用已经安装的 Chrome / Chromium，可把浏览器可执行文件路径作为上述命令的最后一个参数，省去浏览器内核下载。
 
 它会检查桌面、手机、多种宽度、键盘导航、语言与主题持久化、无 JavaScript 的基本内容、可访问性、论文分组和筛选、动态排序及不同 PDF 响应。测试用论文与项目仅通过浏览器请求拦截临时注入，不写入 `data.js`。截图与结果保存在被 Git 忽略的 `test-results/`。
 
@@ -267,4 +294,4 @@ git push -u origin content/update-profile
 
 ## 内容真实性
 
-新版没有自动继承旧模板的示例信息或历史论文。论文、项目、动态初始为空；导师、实验室、学院、起止年份、奖项、邮箱及其他学术账号均未推测。请在确认真实信息后自行补充。
+新版没有自动继承旧模板的示例信息或历史论文。当前 TPAM 论文根据本人提供的 BibTeX 收录，PDF 来自 Eurographics 出版方，代码链接已核对。CV 仅使用已确认的个人资料和该论文。项目、动态尚未提供；导师、实验室、学院、教育起止年份、奖项、邮箱及其他学术账号均未推测。请在确认真实信息后自行补充。

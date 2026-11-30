@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
+import vm from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const baseURL = process.argv[2] || "http://127.0.0.1:8000";
@@ -13,9 +14,13 @@ const { default: AxeBuilder } = require("@axe-core/playwright");
 const output = resolve(root, "test-results");
 mkdirSync(output, { recursive: true });
 const source = readFileSync(resolve(root, "data.js"), "utf8");
+const sandbox = { window: {} };
+vm.runInNewContext(source, sandbox);
+const configured = sandbox.window.SITE_DATA;
 const results = [];
 const errors = [];
-const browser = await chromium.launch({ channel: "chromium", headless: true });
+const browser = await chromium.launch({ headless: true,
+  ...(process.argv[4] ? { executablePath: resolve(process.argv[4]) } : { channel: "chromium" }) });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
 const page = await context.newPage();
 page.on("pageerror", (error) => errors.push(error.message));
@@ -41,15 +46,18 @@ try {
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
   assert.equal(await page.locator("h1").textContent(), "Tengjia Kang");
-  assert.equal(await page.locator("#news").isVisible(), false);
-  assert.equal(await page.locator("a[download]").count(), 0);
-  assert.equal(await page.locator("#publication-list article").count(), 0);
-  assert.equal(await page.locator("#project-list article").count(), 0);
-  assert.equal(await page.locator("a[href^='mailto:']").count(), 0);
+  assert.equal(await page.locator("#news").isVisible(), configured.news.length > 0);
+  if (configured.cv.enabled) await page.waitForFunction(() => document.querySelectorAll("a[download]").length === 2);
+  assert.equal(await page.locator("a[download]").count(), configured.cv.enabled ? 2 : 0);
+  assert.equal(await page.locator("#publication-list article").count(), configured.publications.length);
+  assert.deepEqual(await page.locator("#publication-list .entry-title").allTextContents(),
+    Array.from(configured.publications).sort((a, b) => b.year - a.year).map((paper) => typeof paper.title === "string" ? paper.title : paper.title.en || paper.title.zh));
+  assert.equal(await page.locator("#project-list article").count(), configured.projects.length);
+  assert.equal(await page.locator("a[href^='mailto:']").count(), configured.links.email ? 1 : 0);
   assert.equal(await page.locator("#current-year").textContent(), String(new Date().getFullYear()));
   await accessibility(page, "Desktop light accessibility");
   await page.screenshot({ path: resolve(output, "desktop-en.png"), fullPage: true });
-  check("English/light defaults, genuine profile, empty collections, no missing links, desktop accessibility");
+  check("English/light defaults, configured publications and CV, no missing links, desktop accessibility");
 
   await page.locator('[data-language="zh"]').click();
   assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
