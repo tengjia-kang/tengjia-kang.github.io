@@ -4,7 +4,7 @@
 
 - 当前身份：哈尔滨工业大学博士研究生。
 - 研究兴趣：人工智能、计算机图形学。
-- 目标网址：<https://kangtengjia.github.io/>。
+- 目标网址：<https://tengjia-kang.github.io/>。
 - 技术：HTML、CSS、原生 JavaScript，没有运行时第三方依赖。
 - 默认英文、浅色模式，可切换中文和深色模式，并在当前浏览器记住偏好。
 
@@ -233,18 +233,18 @@ git push -u origin content/update-profile
 
 ## 13. GitHub Pages 部署步骤
 
-1. 确认重构代码已合并到 `kangtengjia/kangtengjia.github.io` 的 `main` 分支，且根目录存在 `index.html` 和 `.nojekyll`。
+1. 确认重构代码已合并到 `tengjia-kang/tengjia-kang.github.io` 的 `main` 分支，且根目录存在 `index.html` 和 `.nojekyll`。
 2. 打开仓库 **Settings → Pages → Build and deployment**。
 3. **Source** 选择 **Deploy from a branch**。
 4. **Branch** 选择 **main**。
 5. **Folder** 选择 **/(root)**。
 6. 点击 **Save**。
 7. 等待 GitHub 完成发布，在 Pages 设置或 Actions 中查看平台生成的发布状态。
-8. 访问 <https://kangtengjia.github.io/>，确认显示新版页面，再检查 `style.css` 和 `script.js` 均能正常加载。
+8. 访问 <https://tengjia-kang.github.io/>，确认显示新版页面，再检查 `style.css` 和 `script.js` 均能正常加载。
 
 不需要自己编写 GitHub Actions 流程。GitHub 可能仍会显示平台自动运行的 `pages-build-deployment`，这是正常的。`.nojekyll` 会跳过原来的 Jekyll 主题处理。
 
-仓库名必须保持 `kangtengjia.github.io`。站点资源使用相对路径；404 页面特意设置根目录为资源基准，以便在缺失的多层路径下仍能加载样式。如果以后改为项目子目录托管，还需同步修改 404 页的 `<base>`、站点 URL、canonical 和分享图 URL。
+仓库名必须保持 `tengjia-kang.github.io`。站点资源使用相对路径；404 页面特意设置根目录为资源基准，以便在缺失的多层路径下仍能加载样式。如果以后改为项目子目录托管，还需同步修改 404 页的 `<base>`、站点 URL、canonical 和分享图 URL。
 
 详细步骤可参考 [GitHub 官方发布源文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。只有远端页面实际显示新版并检查成功后，才可以认定新版本已部署；本地检查通过或 PR 已创建都不等于已上线。
 

@@ -6,7 +6,7 @@
 window.SITE_DATA = {
   site: {
     title: "Tengjia Kang | Academic Homepage",
-    url: "https://kangtengjia.github.io/",
+    url: "https://tengjia-kang.github.io/",
     description: {
       en: "Personal academic website of Tengjia Kang, a Ph.D. student at Harbin Institute of Technology, with research interests in Artificial Intelligence and Computer Graphics.",
       zh: "康腾甲的学术个人主页。哈尔滨工业大学博士研究生，研究兴趣包括人工智能和计算机图形学。"
@@ -31,7 +31,7 @@ window.SITE_DATA = {
     }
   },
   links: {
-    github: "https://github.com/kangtengjia",
+    github: "https://github.com/tengjia-kang",
     email: "", // 填写邮箱地址本身，无须 mailto: 前缀。
     scholar: "",
     orcid: ""

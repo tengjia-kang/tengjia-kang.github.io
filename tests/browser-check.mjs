@@ -104,7 +104,7 @@ try {
   const fixture = `
     window.SITE_DATA.publications = [
       { title: { en: '[TEST ONLY] Earlier paper', zh: '[仅测试] 较早论文' }, authors: ['Tengjia Kang'], year: 2023, venue: 'Test venue', links: {} },
-      { title: { en: '[TEST ONLY] Recent paper', zh: '[仅测试] 较新论文' }, authors: ['Test Author', 'Tengjia Kang'], year: 2025, venue: 'Test venue', links: { pdf: 'assets/images/social-card.png', doi: 'https://doi.org/test-only', project: 'https://example.org', code: 'https://github.com/kangtengjia' }, thumbnail: { src: 'assets/favicon.svg', alt: { en: 'Test thumbnail', zh: '测试缩略图' } } }
+      { title: { en: '[TEST ONLY] Recent paper', zh: '[仅测试] 较新论文' }, authors: ['Test Author', 'Tengjia Kang'], year: 2025, venue: 'Test venue', links: { pdf: 'assets/images/social-card.png', doi: 'https://doi.org/test-only', project: 'https://example.org', code: 'https://github.com/tengjia-kang' }, thumbnail: { src: 'assets/favicon.svg', alt: { en: 'Test thumbnail', zh: '测试缩略图' } } }
     ];
     window.SITE_DATA.projects = [
       { title: { en: '[TEST ONLY] Text project', zh: '[仅测试] 文本项目' }, description: { en: 'Test text', zh: '测试文字' }, technologies: ['Test'], links: {} },

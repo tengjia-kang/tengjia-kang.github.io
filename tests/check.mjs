@@ -57,11 +57,14 @@ test("local HTML resources, icons and navigation targets exist", () => {
 test("SEO and structured identity match the actual profile", () => {
   assert.ok(html.includes(`<title>${data.site.title}</title>`));
   assert.ok(html.includes(`<link rel="canonical" href="${data.site.url}">`));
+  assert.ok(html.includes(`<meta property="og:url" content="${data.site.url}">`));
+  assert.ok(html.includes(`<meta property="og:image" content="${data.site.url}assets/images/social-card.png">`));
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema.name, data.profile.name.en);
   assert.equal(schema.jobTitle, data.profile.role.en);
   assert.equal(schema.affiliation.name, data.profile.institution.en);
   assert.equal(schema.url, data.site.url);
+  if (data.links.github) assert.ok(schema.sameAs.includes(data.links.github));
   assert.ok(!schema.email && !schema.award && !schema.alumniOf);
   assert.ok(read("robots.txt").includes(`${data.site.url}sitemap.xml`));
   assert.ok(read("sitemap.xml").includes(`<loc>${data.site.url}</loc>`));

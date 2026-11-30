@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /legacy/
 
-Sitemap: https://kangtengjia.github.io/sitemap.xml
+Sitemap: https://tengjia-kang.github.io/sitemap.xml
