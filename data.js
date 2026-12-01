@@ -5,11 +5,11 @@
  */
 window.SITE_DATA = {
   site: {
-    title: "Tengjia Kang | Academic Homepage",
+    title: "Tengjia Kang's Homepage",
     url: "https://tengjia-kang.github.io/",
     description: {
-      en: "Personal academic website of Tengjia Kang, a Ph.D. student at Harbin Institute of Technology, with research interests in Artificial Intelligence and Computer Graphics.",
-      zh: "康腾甲的学术个人主页。哈尔滨工业大学博士研究生，研究兴趣包括人工智能和计算机图形学。"
+      en: "",
+      zh: ""
     }
   },
   profile: {
@@ -18,12 +18,12 @@ window.SITE_DATA = {
     role: { en: "Ph.D. Student", zh: "博士研究生" },
     institution: { en: "Harbin Institute of Technology", zh: "哈尔滨工业大学" },
     portrait: {
-      src: "", // 例如 "assets/images/portrait.webp"；留空显示姓名首字母。
+      src: "https://tengjia-kang-research.oss-cn-beijing.aliyuncs.com/90e281c76a4b05ec789e95271ef67ed2.jpg", // 例如 "assets/images/portrait.webp"；留空显示姓名首字母。
       alt: { en: "Portrait of Tengjia Kang", zh: "康腾甲的个人头像" }
     },
     intro: {
-      en: "I am a Ph.D. student at Harbin Institute of Technology. My research interests include Artificial Intelligence and Computer Graphics.",
-      zh: "我是哈尔滨工业大学的一名博士研究生，研究兴趣包括人工智能和计算机图形学。"
+      en: "I am a Ph.D. student at Harbin Institute of Technology. My research interests include 3D Computer Vision and Spatial Intelligence",
+      zh: "我是哈尔滨工业大学的一名博士研究生，研究兴趣包括3D视觉和空间智能。"
     },
     about: {
       en: "I am currently pursuing my Ph.D. at Harbin Institute of Technology. My research interests include 3D Computer Vision and Spatial Intelligence.",
