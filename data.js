@@ -26,8 +26,8 @@ window.SITE_DATA = {
       zh: "我是哈尔滨工业大学的一名博士研究生，研究兴趣包括人工智能和计算机图形学。"
     },
     about: {
-      en: "I am currently pursuing my Ph.D. at Harbin Institute of Technology. My academic interests lie in Artificial Intelligence and Computer Graphics. I am interested in exploring computational methods and their applications to visual and graphical problems.",
-      zh: "我目前在哈尔滨工业大学攻读博士学位，主要研究兴趣包括人工智能和计算机图形学。我关注计算方法及其在视觉与图形相关问题中的应用。"
+      en: "I am currently pursuing my Ph.D. at Harbin Institute of Technology. My research interests include 3D Computer Vision and Spatial Intelligence.",
+      zh: "我目前在哈尔滨工业大学攻读博士学位，主要研究兴趣包括3D视觉和空间智能。"
     }
   },
   links: {
@@ -38,21 +38,21 @@ window.SITE_DATA = {
   },
   research: [
     {
-      id: "ai",
-      label: "AI",
-      title: { en: "Artificial Intelligence", zh: "人工智能" },
+      id: "3d-vision",
+      label: "3D CV",
+      title: { en: "3D Computer Vision", zh: "3D视觉" },
       description: {
-        en: "Computational methods for learning, reasoning, and solving problems.",
-        zh: "关注用于学习、推理与问题求解的计算方法。"
+        en: "Computational methods for perceiving and understanding three-dimensional structure from visual data.",
+        zh: "关注从视觉数据中感知与理解三维结构的计算方法。"
       }
     },
     {
-      id: "graphics",
-      label: "CG",
-      title: { en: "Computer Graphics", zh: "计算机图形学" },
+      id: "spatial-intelligence",
+      label: "SI",
+      title: { en: "Spatial Intelligence", zh: "空间智能" },
       description: {
-        en: "Computational approaches to the representation and creation of visual content.",
-        zh: "关注视觉内容表达与生成的计算方法。"
+        en: "Methods for understanding spatial relationships and reasoning about three-dimensional environments.",
+        zh: "关注空间关系理解与三维环境推理的方法。"
       }
     }
   ],
