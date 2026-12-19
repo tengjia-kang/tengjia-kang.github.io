@@ -35,7 +35,7 @@
     {"@context":"https://schema.org","@type":"Person","name":"Tengjia Kang","url":"https://tengjia-kang.github.io/","jobTitle":"Ph.D. Student","affiliation":{"@type":"CollegeOrUniversity","name":"Harbin Institute of Technology"},"knowsAbout":["3D Computer Vision","Spatial Intelligence","World Models"],"sameAs":["https://github.com/tengjia-kang"]}
   </script>
   <script defer src="assets/three.min.js"></script>
-  <script defer src="drive.js"></script>
+  <script defer src="puzzle.js"></script>
 </head>
 <body>
 <header><strong>TK<span>.</span></strong><button id="theme" aria-label="Toggle theme">◐</button></header>
@@ -47,10 +47,21 @@
 <a id="github">GitHub ↗</a>　<a id="email">Email ↗</a></div>
 </section>
 <section><h2 id="newsTitle">News</h2><div id="news"></div></section>
-<section id="game" aria-labelledby="title">
-<div class="row"><h2 id="title">Pine Drive</h2><b id="score" aria-live="polite"></b></div>
-<div id="view"><button id="left">←</button><button id="right">→</button></div>
-<div class="row"><span id="hint"></span><button id="start"></button></div>
+<section id="game" aria-labelledby="title" hidden>
+<div class="row"><h2 id="title">3D Spatial Puzzle</h2><b id="score" aria-live="polite"></b></div>
+<div id="view" tabindex="0" role="group" aria-label="Rotate the blocks with arrow keys" aria-describedby="hint">
+<span>Your shape</span><span>Target</span>
+</div>
+<div class="row controls">
+<div id="turns">
+<button data-turn="Left" aria-label="Rotate left">←</button>
+<button data-turn="Right" aria-label="Rotate right">→</button>
+<button data-turn="Up" aria-label="Rotate up">↑</button>
+<button data-turn="Down" aria-label="Rotate down">↓</button>
+</div>
+<button id="next">Reset</button>
+</div>
+<p id="hint">Drag or use the arrows to match the target silhouette.</p>
 </section>
 </main>
 <footer>© <span id="year"></span> Tengjia Kang</footer>
