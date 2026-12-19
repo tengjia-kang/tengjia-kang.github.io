@@ -81,7 +81,8 @@ function tinyPlanet(T) {
     sky.intensity=stars.visible?1.2:1.9;
     render();
   }
-  const plane=group(scene,0,5.1,0);
+  const orbit=group(scene);
+  const plane=group(orbit,0,5.1,0);
   plane.rotation.x=.42;
   part(plane,red,0,0,0,.77,.22,.22,ball);
   part(plane,navy,.04,.17,0,.28,.15,.17,ball);
@@ -105,7 +106,7 @@ function tinyPlanet(T) {
   }
   function render(){
     path.scale.setScalar(plane.position.y);
-    path.visible=state!=='done';
+    path.visible=hoop.visible=state==='running'||state==='paused';
     const r=height(course[passed]??1);
     hoop.position.set(Math.sin(angle)*r,Math.cos(angle)*r,0);
     hoop.rotation.z=-angle;
@@ -130,19 +131,42 @@ function tinyPlanet(T) {
       angle=1.22;
       if(++passed===course.length){
         state='done';
-        hoop.visible=false;
+
       }
       labels();
     }
     render();
     if(state==='running') frame=requestAnimationFrame(tick);
   }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false;
+  function idle(now){
+    const dt=(now-previous)/1000;
+    if(dt>=1/30){
+      previous=now;
+      world.rotation.z+=dt*.065;
+      orbit.rotation.z-=dt*.26;
+      prop.rotation.x+=dt*12;
+      render();
+    }
+    frame=requestAnimationFrame(idle);
+  }
+  function preview(){
+    if(state!=='ready') return;
+    cancelAnimationFrame(frame);
+    previous=performance.now();
+    if(visible&&!document.hidden&&!reduced.matches) frame=requestAnimationFrame(idle);
+  }
   function toggle(){
     cancelAnimationFrame(frame);
-    if(state==='done'){
+    if(state==='ready'||state==='done'){
+      orbit.rotation.z=0;
+      camera.position.y=0;
+      camera.zoom=1;
+      camera.updateProjectionMatrix();
       lane=1; passed=points=0; angle=.88;
       plane.position.y=height(lane);
-      hoop.visible=true;
+      plane.rotation.z=0;
     }
     state=state==='running'?'paused':'running';
     labels();
@@ -157,12 +181,25 @@ function tinyPlanet(T) {
     e.preventDefault();
     if(!e.repeat) $(e.key==='ArrowUp'?'up':'down').click();
   };
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='running') toggle()});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&state==='running') toggle();
+    preview();
+  });
+  reduced.addEventListener('change',preview);
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    preview();
+  }).observe(view);
   new MutationObserver(theme).observe(root,{attributeFilter:['data-theme']});
   new ResizeObserver(()=>{
     const w=view.clientWidth,h=view.clientHeight;
     camera.right=5.5*w/h;
     camera.left=-camera.right;
+    if(state==='ready'){
+      // Center the full orbit and leave room for the wings on narrow screens.
+      camera.zoom=Math.min(.89,camera.right/6.1);
+      camera.position.y=-1/camera.zoom;
+    }
     sun.position.x=-Math.min(5,camera.right-1.1);
     camera.updateProjectionMatrix();
     renderer.setSize(w,h,false);
