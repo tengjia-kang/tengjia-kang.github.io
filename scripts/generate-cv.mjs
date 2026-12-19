@@ -19,7 +19,7 @@ const name = text(data.profile.name);
 function link(url, label) {
   if (!url) return "";
   const absolute = new URL(url, data.site.url);
-  if (!["http:", "https:"].includes(absolute.protocol)) return "";
+  if (!["http:", "https:", "mailto:"].includes(absolute.protocol)) return "";
   return `<a href="${escape(absolute.href)}">${escape(label)}</a>`;
 }
 
@@ -29,50 +29,74 @@ function section(title, body) {
 
 const papers = data.publications.filter((paper) => text(paper.title) && Number.isInteger(paper.year) && paper.year > 0)
   .slice().sort((a, b) => b.year - a.year);
+const statusLabels = { accepted: "Accepted · to appear", published: "Published", preprint: "Preprint" };
 const publicationHTML = papers.map((paper) => {
   const authors = (paper.authors || []).map((author) => author === name ? `<strong>${escape(author)}</strong>` : escape(author)).join(", ");
   const links = paper.links || {};
   const resources = [
     link(links.doi, paper.doi ? `doi: ${paper.doi}` : "DOI"),
-    link(links.pdf, "PDF"), link(links.code, "Code"), link(links.bibtex, "BibTeX")
+    link(links.pdf, "PDF"), link(links.arxiv, "arXiv"), link(links.code, "Code"), link(links.bibtex, "BibTeX")
   ].filter(Boolean).join('<span aria-hidden="true"> · </span>');
-  return `<li><h3>${escape(text(paper.title))}</h3><p class="authors">${authors}</p>
+  return `<li><h3>${escape(text(paper.title))}</h3>${statusLabels[paper.status] ? `<p class="status">${escape(statusLabels[paper.status])}</p>` : ""}<p class="authors">${authors}</p>
     <p class="venue">${escape(text(paper.venue))}${paper.publisher ? `, ${escape(paper.publisher)}` : ""}.</p>
     <p class="year">${paper.year}</p><p class="resources">${resources}</p></li>`;
 }).join("");
-const educationHTML = data.education.map((entry) => `<li><h3>${escape(text(entry.institution))}</h3>
-  <p>${escape(text(entry.role))}${text(entry.period) ? ` · ${escape(text(entry.period))}` : ""}</p>
-  ${text(entry.details) ? `<p>${escape(text(entry.details))}</p>` : ""}</li>`).join("");
+const educationHTML = data.education.map((entry) => `<li><div class="entry-heading"><h3>${escape(text(entry.institution))}</h3>
+  ${text(entry.period) ? `<span class="entry-date">${escape(text(entry.period))}</span>` : ""}</div><p>${escape(text(entry.role))}</p>
+  ${text(entry.details) ? `<p class="meta">${escape(text(entry.details))}</p>` : ""}</li>`).join("");
 const researchHTML = data.research.length ? `<p>${data.research.map((entry) => escape(text(entry.title))).join(" · ")}</p>` : "";
+const projectsHTML = (data.projects || []).map((entry) => `<li><div class="entry-heading"><h3>${escape(text(entry.title))}</h3>
+  ${text(entry.period) ? `<span class="entry-date">${escape(text(entry.period))}</span>` : ""}</div>
+  ${text(entry.role) ? `<p class="meta"><strong>${escape(text(entry.role))}</strong></p>` : ""}
+  ${text(entry.funding) ? `<p class="meta">${escape(text(entry.funding))}</p>` : ""}
+  ${entry.grantNumber ? `<p class="meta">Grant / project no.: ${escape(entry.grantNumber)}</p>` : ""}
+  <p class="project-description">${escape(text(entry.description))}</p></li>`).join("");
+const awardsHTML = (data.awards || []).slice().sort((a, b) => (b.year || 0) - (a.year || 0))
+  .map((entry) => `<li class="entry-heading"><span>${escape(text(entry.title))}</span><span class="entry-date">${escape(entry.year || "")}</span></li>`).join("");
+const skillsHTML = (data.skills || []).map((entry) => `<div class="skill-row"><dt>${escape(text(entry.category))}</dt>
+  <dd>${escape(entry.items.map((item) => text(item)).join(" · "))}</dd></div>`).join("");
+const contacts = [link(data.links.email ? `mailto:${data.links.email}` : "", data.links.email), link(data.links.github, "GitHub")].filter(Boolean).join(" · ");
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${escape(name)} | Curriculum Vitae</title>
 <style>
-  @page { size: A4; margin: 20mm 19mm; }
+  @page { size: A4; margin: 18mm 19mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; color: #2d3b4c; font: 12pt/1.55 Arial, "Noto Sans CJK SC", sans-serif; }
+  body { margin: 0; color: #2d3b4c; font: 11pt/1.45 Arial, "Noto Sans CJK SC", sans-serif; }
   h1, h2, h3, p { margin: 0; }
-  h1 { color: #17365b; font: 31pt/1.2 Georgia, "Noto Serif CJK SC", serif; }
+  h1 { color: #17365b; font: 28pt/1.2 Georgia, "Noto Serif CJK SC", serif; }
   .alternate { font: 16pt/1.5 "Noto Serif CJK SC", serif; color: #59697c; margin-left: 16px; }
-  header { border-bottom: 1px solid #bdc8d6; padding-bottom: 18px; }
-  .identity { margin-top: 12px; }
-  .profile-link { margin-top: 6px; font-size: 10.5pt; }
-  h2 { color: #17365b; font-size: 13.5pt; margin-bottom: 12px; }
-  h3 { color: #17365b; font-size: 12pt; font-weight: 600; }
-  section { margin-top: 25px; }
+  header { border-bottom: 1px solid #bdc8d6; padding-bottom: 10px; }
+  .identity { margin-top: 9px; }
+  .profile-link { margin-top: 5px; font-size: 10pt; }
+  h2 { color: #17365b; font-size: 13pt; margin-bottom: 6px; break-after: avoid; }
+  h3 { color: #17365b; font-size: 11pt; font-weight: 600; }
+  section { margin-top: 15px; }
   ul { list-style: none; padding: 0; margin: 0; }
-  li { margin-bottom: 17px; break-inside: avoid; }
-  .authors, .venue, .resources { margin-top: 6px; font-size: 10.5pt; }
+  li { margin-bottom: 9px; break-inside: avoid; }
+  .authors, .venue, .resources { margin-top: 3px; font-size: 10pt; }
+  .status { margin-top: 3px; font-size: 10pt; font-weight: 600; color: #17365b; }
   .venue { font-style: italic; }
-  .year { font-size: 10.5pt; margin-top: 4px; color: #59697c; }
+  .year, .meta { font-size: 10pt; margin-top: 3px; color: #59697c; }
+  .entry-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+  .entry-heading h3 { min-width: 0; }
+  .entry-date { white-space: nowrap; font-size: 9.5pt; color: #59697c; }
+  .project-description { font-size: 10pt; margin-top: 5px; }
+  dl { margin: 0; }
+  .skill-row { display: grid; grid-template-columns: 135px 1fr; gap: 14px; margin-bottom: 5px; font-size: 10pt; break-inside: avoid; }
+  dt { font-weight: 600; } dd { margin: 0; }
   .resources span { padding: 0 5px; color: #59697c; }
   a { color: #17365b; text-decoration: none; }
   footer { margin-top: 38px; padding-top: 12px; border-top: 1px solid #dfe5ed; font-size: 10pt; color: #59697c; }
 </style></head><body>
 <header><h1>${escape(name)}<span class="alternate" lang="zh-CN">${escape(data.profile.name.zh)}</span></h1>
   <p class="identity">${escape(text(data.profile.role))}<br>${escape(text(data.profile.institution))}</p>
-  <p class="profile-link">${link(data.links.github, data.links.github)}</p></header>
+  ${text(data.profile.location) ? `<p class="meta">${escape(text(data.profile.location))}</p>` : ""}
+  <p class="profile-link">${contacts}</p></header>
 <main>${section("Research interests", researchHTML)}${section("Education", educationHTML ? `<ul>${educationHTML}</ul>` : "")}
-  ${section("Publications", publicationHTML ? `<ul>${publicationHTML}</ul>` : "")}</main>
+  ${section("Publications", publicationHTML ? `<ul>${publicationHTML}</ul>` : "")}
+  ${section("Research experience", projectsHTML ? `<ul>${projectsHTML}</ul>` : "")}
+  ${section("Honors & awards", awardsHTML ? `<ul>${awardsHTML}</ul>` : "")}
+  ${section("Skills & languages", skillsHTML ? `<dl>${skillsHTML}</dl>` : "")}</main>
 <footer>${link(data.site.url, data.site.url.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</footer>
 </body></html>`;
 

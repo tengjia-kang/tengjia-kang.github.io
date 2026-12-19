@@ -1,3 +1,19 @@
+# 康腾甲的个人主页
+
+[访问主页](https://tengjia-kang.github.io/) · [修改数据](https://github.com/tengjia-kang/tengjia-kang.github.io/edit/main/data.js)
+
+首页只展示个人信息、News 和松林之旅。修改 `data.js` 中的 `profile.intro`、`profile.portrait.src` 和 `links` 可更新简介、头像和联系方式。同步修改 index.html 中的静态简介和搜索摘要。旧学术资料保留在数据文件中，仍可通过公开文件访问。
+
+新增动态时在 `news` 数组中复制一项，填写 `date`（YYYY-MM）、`text.en`、`text.zh` 和可选的 `url`。页面自动按日期倒序排列。
+
+在仓库根目录运行 `python3 -m http.server 8000`，打开 http://localhost:8000/ 。运行 `node tests/check.mjs` 检查数据。已安装 Playwright 和 Chromium 时可运行 `node tests/browser-check.mjs http://localhost:8000`。
+
+游戏逻辑在 `drive.js`，使用本地 Three.js r160（许可见 assets/three.LICENSE）。点击开始后用左右方向键或触屏按钮换道，每局有十枚金币。浏览器无法使用 WebGL 时自动隐藏游戏。
+
+将修改提交到 main 后，GitHub Pages 自动从根目录发布。部署设置为 Settings → Pages → Deploy from a branch → main → /(root)。无需构建。
+
+<details><summary>旧版学术主页维护说明（仅供查阅，以下栏目和测试说明适用于旧版）</summary>
+
 # 康腾甲的学术个人主页
 
 这是 Tengjia Kang（康腾甲）的静态学术主页，用于长期展示个人介绍、研究兴趣、论文、科研项目、教育经历、学术动态和简历。
@@ -295,3 +311,5 @@ git push -u origin content/update-profile
 ## 内容真实性
 
 新版没有自动继承旧模板的示例信息或历史论文。当前 TPAM 论文根据本人提供的 BibTeX 收录，PDF 来自 Eurographics 出版方，代码链接已核对。CV 仅使用已确认的个人资料和该论文。项目、动态尚未提供；导师、实验室、学院、教育起止年份、奖项、邮箱及其他学术账号均未推测。请在确认真实信息后自行补充。
+
+</details>
