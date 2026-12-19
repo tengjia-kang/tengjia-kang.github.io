@@ -66,12 +66,12 @@ function drive() {
   const lanes = [0,-1,1,0,1,-1,0,-1,1,0];
   let state='ready', lane=0, distance=0, count=0, points=0, last=0;
   function labels(){
-    $('title').textContent = zh?'松林之旅':'Pine Drive';
-    $('hint').textContent = zh?'用 ← → 或点击箭头换道，收集 10 枚金币。':'Switch lanes with ← → or tap the arrows to collect 10 coins.';
-    $('left').ariaLabel = zh?'向左':'Move left';
-    $('right').ariaLabel = zh?'向右':'Move right';
-    $('score').textContent = (state==='done'?(zh?'终点 · ':'Finish · '):(zh?'金币 · ':'Coins · '))+points+' / 10';
-    $('start').textContent = ({ready:zh?'开始':'Start',running:zh?'暂停':'Pause',paused:zh?'继续':'Resume',done:zh?'再来一次':'Replay'})[state];
+    $('title').textContent = 'Pine Drive';
+    $('hint').textContent = 'Switch lanes with ← → or tap the arrows to collect 10 coins.';
+    $('left').ariaLabel = 'Move left';
+    $('right').ariaLabel = 'Move right';
+    $('score').textContent = (state==='done'?'Finish · ':'Coins · ')+points+' / 10';
+    $('start').textContent = ({ready:'Start',running:'Pause',paused:'Resume',done:'Replay'})[state];
   }
   function draw(){
     rows.forEach((row,i)=>row.position.z=6-i*4+distance%4);
@@ -125,7 +125,7 @@ function drive() {
     renderer.setSize(w,h,false);
     draw();
   }).observe(view);
-  window.addEventListener('languagechange',labels);
+
   labels();
 }
 try { drive(); } catch { $('game').hidden=true; }

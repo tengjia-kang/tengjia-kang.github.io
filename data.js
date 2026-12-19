@@ -203,6 +203,7 @@ window.SITE_DATA = {
     { category: { en: "Languages", zh: "语言" }, items: [{ en: "English — CET-6 (2020)", zh: "英语：大学英语六级（2020）" }] }
   ],
   news: [
+    { date: "2026-12", text: { en: "One paper has been accepted to AAAI." } },
     { date: "2026-11", text: { en: "ViCam3D is now available on arXiv.", zh: "ViCam3D 预印本已上线 arXiv。" }, url: "https://arxiv.org/abs/2611.38902" },
     { date: "2025-08", text: { en: "I started my Ph.D. at Harbin Institute of Technology.", zh: "我开始在哈尔滨工业大学攻读博士学位。" } },
     { date: "2024-10", text: { en: "TPAM appeared in the Pacific Graphics 2024 Short Papers and Posters proceedings.", zh: "TPAM 收录于 Pacific Graphics 2024 短文与海报论文集。" }, url: "https://doi.org/10.2312/pg.20241285" }

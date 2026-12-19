@@ -26,33 +26,23 @@
     try {
       const theme = localStorage.getItem('tk-theme');
       if (theme === 'dark') document.documentElement.dataset.theme = theme;
-      if (localStorage.getItem('tk-language') === 'zh') {
-        document.documentElement.lang = 'zh-CN';
-        document.documentElement.dataset.languagePending = '';
-        setTimeout(() => {
-          if (!document.documentElement.hasAttribute('data-ready')) {
-            document.documentElement.lang = 'en';
-            delete document.documentElement.dataset.languagePending;
-          }
-        }, 1500);
-      }
     } catch (_) { /* Continue with the English, light defaults. */ }
   </script>
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
   <script src="script.js" defer></script>
   <script type="application/ld+json" id="person-schema">
-    {"@context":"https://schema.org","@type":"Person","name":"Tengjia Kang","alternateName":"康腾甲","url":"https://tengjia-kang.github.io/","jobTitle":"Ph.D. Student","affiliation":{"@type":"CollegeOrUniversity","name":"Harbin Institute of Technology"},"knowsAbout":["3D Computer Vision","Spatial Intelligence","World Models"],"sameAs":["https://github.com/tengjia-kang"]}
+    {"@context":"https://schema.org","@type":"Person","name":"Tengjia Kang","url":"https://tengjia-kang.github.io/","jobTitle":"Ph.D. Student","affiliation":{"@type":"CollegeOrUniversity","name":"Harbin Institute of Technology"},"knowsAbout":["3D Computer Vision","Spatial Intelligence","World Models"],"sameAs":["https://github.com/tengjia-kang"]}
   </script>
   <script defer src="assets/three.min.js"></script>
   <script defer src="drive.js"></script>
 </head>
 <body>
-<header><strong>TK<span>.</span></strong><button id="lang">中文</button><button id="theme">◐</button></header>
+<header><strong>TK<span>.</span></strong><button id="theme" aria-label="Toggle theme">◐</button></header>
 <main>
 <section class="bio">
 <div class="portrait">TK<img id="photo" alt="Tengjia Kang"></div>
-<div><h1>Tengjia Kang <small>康腾甲</small></h1>
+<div><h1>Tengjia Kang</h1>
 <p id="intro">I am a Ph.D. student in Software Engineering at Harbin Institute of Technology. My research interests include 3D Computer Vision, Spatial Intelligence, and World Models.</p>
 <a id="github">GitHub ↗</a>　<a id="email">Email ↗</a></div>
 </section>

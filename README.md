@@ -2,9 +2,9 @@
 
 [访问主页](https://tengjia-kang.github.io/) · [修改数据](https://github.com/tengjia-kang/tengjia-kang.github.io/edit/main/data.js)
 
-首页只展示个人信息、News 和松林之旅。修改 `data.js` 中的 `profile.intro`、`profile.portrait.src` 和 `links` 可更新简介、头像和联系方式。同步修改 index.html 中的静态简介和搜索摘要。旧学术资料保留在数据文件中，仍可通过公开文件访问。
+首页使用英文，只展示个人信息、News 和松林之旅。修改 `data.js` 中的 `profile.intro`、`profile.portrait.src` 和 `links` 可更新简介、头像和联系方式。同步修改 index.html 中的静态简介和搜索摘要。旧学术资料保留在数据文件中，仍可通过公开文件访问。
 
-新增动态时在 `news` 数组中复制一项，填写 `date`（YYYY-MM）、`text.en`、`text.zh` 和可选的 `url`。页面自动按日期倒序排列。
+新增动态时在 `news` 数组中复制一项，填写 `date`（YYYY-MM）、`text.en` 和可选的 `url`。页面自动按日期倒序排列。
 
 在仓库根目录运行 `python3 -m http.server 8000`，打开 http://localhost:8000/ 。运行 `node tests/check.mjs` 检查数据。已安装 Playwright 和 Chromium 时可运行 `node tests/browser-check.mjs http://localhost:8000`。
 

@@ -6,7 +6,7 @@ vm.runInNewContext(readFileSync('data.js','utf8'), {window});
 const {profile,news,site} = window.SITE_DATA;
 const html = readFileSync('index.html','utf8');
 assert(html.includes(site.title));
-for(const item of [profile.intro,...news.map(n=>n.text)]) assert(item.en && item.zh);
+for(const item of [profile.intro,...news.map(n=>n.text)]) assert(item.en);
 for(const n of news) {
   assert.match(n.date,/^\d{4}-\d{2}(-\d{2})?$/);
   if(n.url) assert.equal(new URL(n.url).protocol,'https:');

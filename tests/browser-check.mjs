@@ -12,8 +12,9 @@ try {
   await page.waitForFunction(()=>document.querySelector('#score').textContent.includes('1 / 10'));
   await page.keyboard.press('ArrowLeft');
   await page.click('#start');
-  await page.click('#lang');
-  assert.equal(await page.textContent('#start'),'继续');
+  assert.equal(await page.locator('#lang').count(), 0);
+  assert.doesNotMatch(await page.innerText('body'), /[\u4e00-\u9fff]/u);
+  assert.equal(await page.textContent('#start'),'Resume');
   await page.setViewportSize({width:360,height:760});
   await page.tap('#start');
   await page.tap('#right');
